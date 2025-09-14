@@ -93,6 +93,15 @@ function TodoReducer(state, action) {
   }
 }
 
+function TodoList() {
+  return (
+    <div>
+      <TodoGroup />
+      <TodoGenerator />
+    </div>
+  );
+}
+
 function App() {
   const [state, dispatch] = useReducer(TodoReducer, initialState);
 
@@ -100,8 +109,7 @@ function App() {
     <div className="App">
       <h1 style={{ textAlign: 'center' }}>Todo List</h1>
       <todoContext.Provider value={{ state, dispatch }}>
-        <TodoGroup />
-        <TodoGenerator />
+        <TodoList />
       </todoContext.Provider>
     </div>
   );
