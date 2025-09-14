@@ -1,5 +1,5 @@
 import './App.css';
-import { createContext, useReducer, useContext } from 'react';
+import { createContext, useReducer, useContext, useState } from 'react';
 
 function TodoGroup() {
   const { state } = useContext(todoContext);
@@ -37,6 +37,37 @@ function TodoItem({ todo }) {
   );
 }
 
+function TodoGenerator() {
+  const { dispatch } = useContext(todoContext);
+  const [text, setText] = useState('');
+
+  const handleAdd = () => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    dispatch({ type: 'ADD_TODO', id: Date.now(), text: trimmed });
+    setText('');
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      handleAdd();
+    }
+  };
+
+  return (
+    <div className="input-row">
+      <input
+        className="add-input"
+        placeholder="Add a new todo"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={handleKeyDown}
+      />
+      <button className="add-btn" onClick={handleAdd}>add</button>
+    </div>
+  );
+}
+
 const todoContext = createContext();
 
 const initialState = [
@@ -46,6 +77,11 @@ const initialState = [
 
 function TodoReducer(state, action) {
   switch (action.type) {
+    case 'ADD_TODO':
+      return [
+        ...state,
+        { id: action.id, text: action.text, done: false }
+      ];
     case 'TOGGLE_TODO':
       return state.map(todo =>
         todo.id === action.id ? { ...todo, done: !todo.done } : todo
@@ -65,6 +101,7 @@ function App() {
       <h1 style={{ textAlign: 'center' }}>Todo List</h1>
       <todoContext.Provider value={{ state, dispatch }}>
         <TodoGroup />
+        <TodoGenerator />
       </todoContext.Provider>
     </div>
   );
