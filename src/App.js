@@ -15,17 +15,24 @@ function TodoGroup() {
 
 function TodoItem({ todo }) {
   const { dispatch } = useContext(todoContext);
-  
+
   const handleClick = () => {
     dispatch({ type: 'TOGGLE_TODO', id: todo.id });
   };
-  
+
+  const handleDelete = () => {
+    dispatch({ type: 'DELETE_TODO', id: todo.id });
+  };
+
   return (
-    <div 
-      className={`todo-item ${todo.done ? 'completed' : ''}`}
-      onClick={handleClick}
-    >
-      {todo.text}
+    <div className="todo-row">
+      <div
+        className={`todo-item ${todo.done ? 'completed' : ''}`}
+        onClick={handleClick}
+      >
+        {todo.text}
+      </div>
+      <button className="delete-btn" onClick={handleDelete}>X</button>
     </div>
   );
 }
@@ -43,6 +50,8 @@ function TodoReducer(state, action) {
       return state.map(todo =>
         todo.id === action.id ? { ...todo, done: !todo.done } : todo
       );
+    case 'DELETE_TODO':
+      return state.filter(todo => todo.id !== action.id);
     default:
       return state;
   }
