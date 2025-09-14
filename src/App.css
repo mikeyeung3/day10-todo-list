@@ -5,4 +5,9 @@
   background-color: white;
   text-align: center;
   font-family: sans-serif;
+  cursor: pointer;
+}
+
+.todo-item.completed {
+  text-decoration: line-through;
 }
