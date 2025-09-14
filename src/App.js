@@ -53,6 +53,7 @@ function App() {
 
   return (
     <div className="App">
+      <h1 style={{ textAlign: 'center' }}>Todo List</h1>
       <todoContext.Provider value={{ state, dispatch }}>
         <TodoGroup />
       </todoContext.Provider>
