@@ -9,7 +9,13 @@ export function TodoItem({ todo })
   const navigate = useNavigate();
   const handleClick = () =>
   {
-    dispatch({ type: "TOGGLE_TODO", id: todo.id });
+    api.put(`/todos/${todo.id}`, { ...todo, done: !todo.done })
+      .then(() => {
+        dispatch({ type: "TOGGLE_TODO", id: todo.id }); 
+      })
+      .catch((error) => {
+        console.error("Error updating todo:", error);
+      });
   };
 
   const handleDelete = () =>
