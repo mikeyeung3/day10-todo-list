@@ -27,5 +27,11 @@ export function useTodoService()
             .then((response) => response.data);
     };
 
-    return { loadTodos, createTodo, updateTodoStatus, deleteTodo };
+    const updateTodoText = (todo) =>
+    {
+        return api.put(`/todos/${todo.id}`, { ...todo })
+            .then((response) => response.data);
+    }
+
+    return { loadTodos, createTodo, updateTodoStatus, deleteTodo, updateTodoText };
 }

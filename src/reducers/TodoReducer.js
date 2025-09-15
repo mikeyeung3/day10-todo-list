@@ -10,6 +10,10 @@ export function TodoReducer(state, action) {
       return state.filter((todo) => todo.id !== action.payload.id);
     case "SET_TODOS":
       return action.payload;
+    case "UPDATE_TODO_TEXT":
+      return state.map((todo) =>
+        todo.id === action.payload.id ? action.payload : todo
+      );
     default:
       return state;
   }

@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { todoContext } from "../contexts/TodoContext";
 import { useNavigate } from "react-router";
 import { useTodoService } from "../useToDoService";
+import { TodoEditModal } from "./TodoEditModal";
 
 export function TodoItem({ todo })
 {
@@ -54,6 +55,7 @@ export function TodoItem({ todo })
       <button className="todo-detail" onClick={handleDetail}>
         Details
       </button>
+      <TodoEditModal todo={todo} />
     </div>
   );
 }
