@@ -1,16 +1,16 @@
 import "./App.css";
 import { useReducer, useContext } from "react";
 import { useParams } from "react-router";
-import { TodoReducer, todoContext } from "./contexts/TodoReducer";
+import { todoContext } from "./contexts/TodoContext";
+import { TodoReducer } from "./reducers/TodoReducer";
 import { HomePage } from "./pages/HomePage";
 import { ErrorPage } from "./pages/ErrorPage";
 import {
   createBrowserRouter,
   RouterProvider,
-  NavLink,
-  Outlet,
 } from "react-router";
 import { TodoItem } from "./components/TodoItem";
+import { DefaultLayout } from "./layouts/DefaultLayout";
 
 export const initialState = [
   { id: 1, text: "the first todo", done: false },
@@ -29,28 +29,6 @@ function TodoDetailPage() {
   );
 }
 
-function DefaultLayout() {
-  return (
-    <div>
-      <header>
-        <nav>
-          <ul>
-            <li>
-              <NavLink to="/">Home</NavLink>
-            </li>
-            <li>
-              <NavLink to="/todos">Todos</NavLink>
-            </li>
-          </ul>
-        </nav>
-      </header>
-      <main>
-        <Outlet />
-      </main>
-    </div>
-  );
-}
-
 const routes = createBrowserRouter([
   {
     path: "/",
@@ -64,7 +42,7 @@ const routes = createBrowserRouter([
       {
         path: "todos/:id",
         element: <TodoDetailPage />,
-      }
+      },
     ],
   },
 ]);

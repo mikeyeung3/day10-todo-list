@@ -1,19 +1,19 @@
-import { useContext, useState } from 'react';
-import { todoContext } from '../contexts/TodoReducer';
+import { useContext, useState } from "react";
+import { todoContext } from "../contexts/TodoContext";
 
 export function TodoGenerator() {
   const { dispatch } = useContext(todoContext);
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
 
   const handleAdd = () => {
     const trimmed = text.trim();
     if (!trimmed) return;
-    dispatch({ type: 'ADD_TODO', id: Date.now(), text: trimmed });
-    setText('');
+    dispatch({ type: "ADD_TODO", id: Date.now(), text: trimmed });
+    setText("");
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === 'Enter') {
+    if (e.key === "Enter") {
       handleAdd();
     }
   };
@@ -25,8 +25,11 @@ export function TodoGenerator() {
         placeholder="Add a new todo"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        onKeyDown={handleKeyDown} />
-      <button className="add-btn" onClick={handleAdd}>add</button>
+        onKeyDown={handleKeyDown}
+      />
+      <button className="add-btn" onClick={handleAdd}>
+        add
+      </button>
     </div>
   );
 }
