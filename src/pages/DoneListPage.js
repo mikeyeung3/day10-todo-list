@@ -1,4 +1,5 @@
 import { useContext } from "react";
+import { Typography } from "antd";
 import { todoContext } from "../contexts/TodoContext";
 import { TodoItem } from "../components/TodoItem";
 
@@ -8,6 +9,7 @@ export function DoneListPage() {
 
   return (
     <div>
+      <Typography.Title level={2} style={{ textAlign: "center" }}>Completed Todos</Typography.Title>
       {doneTodos.length === 0 ? (
         <p>No completed todos</p>
       ) : (
