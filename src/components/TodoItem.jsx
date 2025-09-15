@@ -1,30 +1,36 @@
 import { useContext } from "react";
 import { todoContext } from "../contexts/TodoContext";
 import { useNavigate } from "react-router";
-import { api } from "../apis/mockApi";
+import { useTodoService } from "../useToDoService";
 
 export function TodoItem({ todo })
 {
   const { dispatch } = useContext(todoContext);
   const navigate = useNavigate();
+  const { updateTodoStatus, deleteTodo } = useTodoService();
+
   const handleClick = () =>
   {
-    api.put(`/todos/${todo.id}`, { ...todo, done: !todo.done })
-      .then(() => {
-        dispatch({ type: "TOGGLE_TODO", id: todo.id }); 
+    updateTodoStatus(todo)
+      .then((data) =>
+      {
+        dispatch({ type: "TOGGLE_TODO", payload: data });
       })
-      .catch((error) => {
+      .catch((error) =>
+      {
         console.error("Error updating todo:", error);
       });
   };
 
   const handleDelete = () =>
   {
-    api.delete(`/todos/${todo.id}`)
-      .then(() => {
-        dispatch({ type: "DELETE_TODO", id: todo.id });
+    deleteTodo(todo)
+      .then(() =>
+      {
+        dispatch({ type: "DELETE_TODO", payload: { id: todo.id } });
       })
-      .catch((error) => {
+      .catch((error) =>
+      {
         console.error("Error deleting todo:", error);
       });
   };

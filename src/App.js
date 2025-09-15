@@ -9,7 +9,7 @@ import { DefaultLayout } from "./layouts/DefaultLayout";
 import { TodoDetailPage } from "./pages/TodoDetailPage";
 import { DoneListPage } from "./pages/DoneListPage";
 import { AboutUs } from "./pages/AboutUs";
-import { api } from "./apis/mockApi";
+import { useTodoService } from "./useToDoService";
 
 const routes = createBrowserRouter([
   {
@@ -38,12 +38,13 @@ const routes = createBrowserRouter([
 ]);
 
 function App() {
+
+  const { loadTodos } = useTodoService();
+
   const [state, dispatch] = useReducer(TodoReducer, []);
 
   useEffect(() => {
-    api
-      .get("/todos")
-      .then((response) => response.data)
+    loadTodos()
       .then((data) => dispatch({ type: "SET_TODOS", payload: data }))
       .catch((error) => {
         console.error("Error fetching todos:", error);

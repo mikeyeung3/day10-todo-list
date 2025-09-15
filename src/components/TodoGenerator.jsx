@@ -1,18 +1,18 @@
 import { useContext, useState } from "react";
 import { todoContext } from "../contexts/TodoContext";
-import { api } from "../apis/mockApi";
+import { useTodoService } from "../useToDoService";
 
 export function TodoGenerator()
 {
   const { dispatch } = useContext(todoContext);
   const [text, setText] = useState("");
+  const { createTodo } = useTodoService();
 
   const handleAdd = () =>
   {
     const trimmed = text.trim();
     if (!trimmed) return;
-    api.post("/todos", { text: trimmed, done: false })
-      .then((response) => response.data)
+    createTodo(trimmed)
       .then((data) =>
         dispatch({ type: "ADD_TODO", payload: data })
       )

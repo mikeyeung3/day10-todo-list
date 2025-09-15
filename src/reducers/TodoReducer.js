@@ -4,10 +4,10 @@ export function TodoReducer(state, action) {
       return [...state, action.payload];
     case "TOGGLE_TODO":
       return state.map((todo) =>
-        todo.id === action.id ? { ...todo, done: !todo.done } : todo
+        todo.id === action.payload.id ? action.payload : todo
       );
     case "DELETE_TODO":
-      return state.filter((todo) => todo.id !== action.id);
+      return state.filter((todo) => todo.id !== action.payload.id);
     case "SET_TODOS":
       return action.payload;
     default:
