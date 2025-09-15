@@ -10,9 +10,6 @@ export function DefaultLayout() {
               <NavLink to="/">Home</NavLink>
             </li>
             <li>
-              <NavLink to="/todos">Todos</NavLink>
-            </li>
-            <li>
               <NavLink to="/todos/done">Done Todos</NavLink>
             </li>
             <li>

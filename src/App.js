@@ -22,10 +22,6 @@ const routes = createBrowserRouter([
         element: <HomePage />,
       },
       {
-        path: "todos/:id",
-        element: <TodoDetailPage />,
-      },
-      {
         path: "todos/done",
         element: <DoneListPage />,
       },
