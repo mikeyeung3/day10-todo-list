@@ -12,13 +12,21 @@ export function DefaultLayout() {
     { key: "/about-us", label: <NavLink to="/about-us">About Us</NavLink> },
   ];
 
+  const selectedKey =
+    items.map((i) => i.key)
+    .filter(key => key === "/"
+        ? location.pathname === "/"
+        : location.pathname === key || location.pathname.startsWith(key + "/")
+    )
+    .sort((a, b) => b.length - a.length)[0] || "/";
+
   return (
     <Layout>
       <Header>
         <Menu
           theme="dark"
           mode="horizontal"
-          selectedKeys={[items.find(i => location.pathname.startsWith(i.key))?.key || "/"]}
+          selectedKeys={[selectedKey]}
           items={items}
         />
       </Header>
