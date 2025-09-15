@@ -4,7 +4,6 @@ import { todoContext } from '../contexts/TodoReducer';
 
 export function TodoItem({ todo }) {
   const { dispatch } = useContext(todoContext);
-
   const handleClick = () => {
     dispatch({ type: 'TOGGLE_TODO', id: todo.id });
   };
