@@ -1,13 +1,13 @@
 import "./App.css";
 import { useReducer } from "react";
 import { TodoReducer, todoContext } from "./contexts/TodoReducer";
-import { TodoList } from "./components/TodoList";
+import { HomePage } from "./pages/HomePage";
+import { ErrorPage } from "./pages/ErrorPage";
 import {
   createBrowserRouter,
   RouterProvider,
   NavLink,
   Outlet,
-  useRouteError,
 } from "react-router";
 
 export const initialState = [
@@ -34,16 +34,6 @@ function DefaultLayout() {
   );
 }
 
-function ErrorPage() {
-  const error = useRouteError();
-  return (
-    <div>
-      <p>{JSON.stringify(error.message)}</p>
-      {error.status === 404 && <p>Resource not found</p>}
-    </div>
-  );
-}
-
 const routes = createBrowserRouter([
   {
     path: "/",
@@ -52,7 +42,7 @@ const routes = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: <TodoList />,
+        element: <HomePage />,
       },
     ],
   },
