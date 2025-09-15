@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { todoContext } from "../contexts/TodoContext";
 import { useNavigate } from "react-router";
+import { api } from "../apis/mockApi";
 
 export function TodoItem({ todo })
 {
@@ -13,7 +14,13 @@ export function TodoItem({ todo })
 
   const handleDelete = () =>
   {
-    dispatch({ type: "DELETE_TODO", id: todo.id });
+    api.delete(`/todos/${todo.id}`)
+      .then(() => {
+        dispatch({ type: "DELETE_TODO", id: todo.id });
+      })
+      .catch((error) => {
+        console.error("Error deleting todo:", error);
+      });
   };
 
   const handleDetail = () =>
