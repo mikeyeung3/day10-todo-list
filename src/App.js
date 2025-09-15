@@ -1,33 +1,17 @@
 import "./App.css";
 import { useReducer, useContext } from "react";
-import { useParams } from "react-router";
 import { todoContext } from "./contexts/TodoContext";
 import { TodoReducer } from "./reducers/TodoReducer";
 import { HomePage } from "./pages/HomePage";
 import { ErrorPage } from "./pages/ErrorPage";
-import {
-  createBrowserRouter,
-  RouterProvider,
-} from "react-router";
-import { TodoItem } from "./components/TodoItem";
+import { createBrowserRouter, RouterProvider } from "react-router";
 import { DefaultLayout } from "./layouts/DefaultLayout";
+import { TodoDetailPage } from "./pages/TodoDetailPage";
 
 export const initialState = [
   { id: 1, text: "the first todo", done: false },
   { id: 2, text: "the second todo", done: false },
 ];
-
-function TodoDetailPage() {
-  const { id } = useParams();
-  const { state } = useContext(todoContext);
-  const todo = state.find((t) => t.id === Number(id));
-
-  return (
-    <div>
-      <TodoItem todo={todo} />
-    </div>
-  );
-}
 
 const routes = createBrowserRouter([
   {
