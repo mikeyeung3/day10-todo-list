@@ -7,6 +7,7 @@ import {
   RouterProvider,
   NavLink,
   Outlet,
+  useRouteError,
 } from "react-router";
 
 export const initialState = [
@@ -33,10 +34,21 @@ function DefaultLayout() {
   );
 }
 
+function ErrorPage() {
+  const error = useRouteError();
+  return (
+    <div>
+      <p>{JSON.stringify(error.message)}</p>
+      {error.status === 404 && <p>Resource not found</p>}
+    </div>
+  );
+}
+
 const routes = createBrowserRouter([
   {
     path: "/",
     element: <DefaultLayout />,
+    errorElement: <ErrorPage />,
     children: [
       {
         path: "/",
