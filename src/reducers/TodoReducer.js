@@ -1,7 +1,7 @@
 export function TodoReducer(state, action) {
   switch (action.type) {
     case "ADD_TODO":
-      return [...state, { id: action.id, text: action.text, done: false }];
+      return [...state, action.payload];
     case "TOGGLE_TODO":
       return state.map((todo) =>
         todo.id === action.id ? { ...todo, done: !todo.done } : todo
