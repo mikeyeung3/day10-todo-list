@@ -40,7 +40,7 @@ export function TodoEditModal({ todo })
 
     return (
         <>
-            <Button type="primary" onClick={showModal}>
+            <Button type="primary" onClick={showModal} size="small">
                 Edit
             </Button>
             <Modal
@@ -49,6 +49,7 @@ export function TodoEditModal({ todo })
                 open={isModalOpen}
                 onOk={handleOk}
                 onCancel={handleCancel}
+                
             >
                 <Input
                     placeholder="Basic usage"

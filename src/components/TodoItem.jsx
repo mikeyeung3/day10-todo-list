@@ -5,40 +5,32 @@ import { useTodoService } from "../useToDoService";
 import { TodoEditModal } from "./TodoEditModal";
 import { Button, Typography } from "antd";
 
-export function TodoItem({ todo })
-{
+export function TodoItem({ todo }) {
   const { dispatch } = useContext(todoContext);
   const navigate = useNavigate();
   const { updateTodoStatus, deleteTodo } = useTodoService();
 
-  const handleClick = () =>
-  {
+  const handleClick = () => {
     updateTodoStatus(todo)
-      .then((data) =>
-      {
+      .then((data) => {
         dispatch({ type: "TOGGLE_TODO", payload: data });
       })
-      .catch((error) =>
-      {
+      .catch((error) => {
         console.error("Error updating todo:", error);
       });
   };
 
-  const handleDelete = () =>
-  {
+  const handleDelete = () => {
     deleteTodo(todo)
-      .then(() =>
-      {
+      .then(() => {
         dispatch({ type: "DELETE_TODO", payload: { id: todo.id } });
       })
-      .catch((error) =>
-      {
+      .catch((error) => {
         console.error("Error deleting todo:", error);
       });
   };
 
-  const handleDetail = () =>
-  {
+  const handleDetail = () => {
     navigate(`/todos/${todo.id}`);
   };
 
@@ -52,10 +44,20 @@ export function TodoItem({ todo })
           {todo.text}
         </Typography.Text>
       </div>
-      <Button danger size="small" className="delete-btn" onClick={handleDelete}>
+      <Button
+        danger
+        type="primary"
+        size="small"
+        className="delete-btn"
+        onClick={handleDelete}
+      >
         Delete
       </Button>
-      <Button size="small" type="primary" className="todo-detail" onClick={handleDetail}>
+      <Button size="small"
+        type="default"
+        className="todo-detail"
+        onClick={handleDetail}
+      >
         Details
       </Button>
       <TodoEditModal todo={todo} />

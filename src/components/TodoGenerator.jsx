@@ -36,8 +36,9 @@ export function TodoGenerator() {
         onChange={(e) => setText(e.target.value)}
         onKeyDown={handleKeyDown}
         allowClear
+        size="small"
       />
-      <Button type="primary" className="add-btn" onClick={handleAdd}>
+      <Button type="primary" className="add-btn" onClick={handleAdd} size="small">
         Add
       </Button>
     </div>
