@@ -26,6 +26,10 @@ const routes = createBrowserRouter([
         element: <DoneListPage />,
       },
       {
+        path: "todos/:id",
+        element: <TodoDetailPage />,
+      },
+      {
         path: "about-us",
         element: <AboutUs />,
       },

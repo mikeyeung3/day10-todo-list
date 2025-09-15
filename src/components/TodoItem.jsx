@@ -3,6 +3,7 @@ import { todoContext } from "../contexts/TodoContext";
 import { useNavigate } from "react-router";
 import { useTodoService } from "../useToDoService";
 import { TodoEditModal } from "./TodoEditModal";
+import { Button, Typography } from "antd";
 
 export function TodoItem({ todo })
 {
@@ -47,14 +48,16 @@ export function TodoItem({ todo })
         className={`todo-item ${todo.done ? "completed" : ""}`}
         onClick={handleClick}
       >
-        {todo.text}
+        <Typography.Text delete={todo.done}>
+          {todo.text}
+        </Typography.Text>
       </div>
-      <button className="delete-btn" onClick={handleDelete}>
-        X
-      </button>
-      <button className="todo-detail" onClick={handleDetail}>
+      <Button danger size="small" className="delete-btn" onClick={handleDelete}>
+        Delete
+      </Button>
+      <Button size="small" type="primary" className="todo-detail" onClick={handleDetail}>
         Details
-      </button>
+      </Button>
       <TodoEditModal todo={todo} />
     </div>
   );
