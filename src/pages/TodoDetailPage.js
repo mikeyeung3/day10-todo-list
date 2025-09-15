@@ -1,7 +1,6 @@
 import { useContext } from "react";
 import { useParams } from "react-router";
 import { todoContext } from "../contexts/TodoContext";
-import { TodoItem } from "../components/TodoItem";
 
 export function TodoDetailPage() {
   const { id } = useParams();

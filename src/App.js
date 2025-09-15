@@ -1,5 +1,5 @@
 import "./App.css";
-import { useReducer, useContext, useEffect } from "react";
+import { useReducer, useEffect } from "react";
 import { todoContext } from "./contexts/TodoContext";
 import { TodoReducer } from "./reducers/TodoReducer";
 import { HomePage } from "./pages/HomePage";
