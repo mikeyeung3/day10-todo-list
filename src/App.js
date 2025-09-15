@@ -9,13 +9,7 @@ import { DefaultLayout } from "./layouts/DefaultLayout";
 import { TodoDetailPage } from "./pages/TodoDetailPage";
 import { DoneListPage } from "./pages/DoneListPage";
 import { AboutUs } from "./pages/AboutUs";
-import axios from "axios";
-
-const api = axios.create({
-  baseURL: "https://68c7ac8f5d8d9f51473287af.mockapi.io/",
-  headers: { "Content-Type": "application/json" },
-  timeout: 10000,
-});
+import { api } from "./apis/mockApi";
 
 const routes = createBrowserRouter([
   {
