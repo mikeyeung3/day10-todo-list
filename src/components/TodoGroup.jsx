@@ -7,9 +7,15 @@ export function TodoGroup() {
 
   return (
     <div>
-      {state.map(todo => (
-        <TodoItem key={todo.id} todo={todo} />
-      ))}
+      {
+        state.length === 0 ? (
+          <p style={{textAlign: 'center'}}>Add the things you need to do today...</p>
+        ) : (
+          state.map(todo => (
+            <TodoItem key={todo.id} todo={todo} />
+          ))
+        )
+      }
     </div>
   );
 }
