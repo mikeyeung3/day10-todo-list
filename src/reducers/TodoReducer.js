@@ -8,6 +8,8 @@ export function TodoReducer(state, action) {
       );
     case "DELETE_TODO":
       return state.filter((todo) => todo.id !== action.id);
+    case "SET_TODOS":
+      return action.payload;
     default:
       return state;
   }

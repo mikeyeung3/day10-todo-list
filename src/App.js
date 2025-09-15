@@ -1,5 +1,5 @@
 import "./App.css";
-import { useReducer, useContext } from "react";
+import { useReducer, useContext, useEffect } from "react";
 import { todoContext } from "./contexts/TodoContext";
 import { TodoReducer } from "./reducers/TodoReducer";
 import { HomePage } from "./pages/HomePage";
@@ -9,11 +9,13 @@ import { DefaultLayout } from "./layouts/DefaultLayout";
 import { TodoDetailPage } from "./pages/TodoDetailPage";
 import { DoneListPage } from "./pages/DoneListPage";
 import { AboutUs } from "./pages/AboutUs";
+import axios from "axios";
 
-export const initialState = [
-  { id: 1, text: "the first todo", done: false },
-  { id: 2, text: "the second todo", done: false },
-];
+const api = axios.create({
+  baseURL: "https://68c7ac8f5d8d9f51473287af.mockapi.io/",
+  headers: { "Content-Type": "application/json" },
+  timeout: 10000,
+});
 
 const routes = createBrowserRouter([
   {
@@ -36,13 +38,23 @@ const routes = createBrowserRouter([
       {
         path: "about-us",
         element: <AboutUs />,
-      }
+      },
     ],
   },
 ]);
 
 function App() {
-  const [state, dispatch] = useReducer(TodoReducer, initialState);
+  const [state, dispatch] = useReducer(TodoReducer, []);
+
+  useEffect(() => {
+    api
+      .get("/todos")
+      .then((response) => response.data)
+      .then((data) => dispatch({ type: "SET_TODOS", payload: data }))
+      .catch((error) => {
+        console.error("Error fetching todos:", error);
+      });
+  }, []);
 
   return (
     <div className="App">
