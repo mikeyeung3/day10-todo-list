@@ -6,11 +6,12 @@ import { TodoItem } from "../components/TodoItem";
 export function TodoDetailPage() {
   const { id } = useParams();
   const { state } = useContext(todoContext);
-  const todo = state.find((t) => t.id === Number(id));
-
+  const todo = state.find((t) => t.id === id);
   return (
-    <div>
-      <TodoItem todo={todo} />
+    <div
+      className={`todo-item ${todo.done ? "completed" : ""}`}
+    >
+      {todo.text}
     </div>
   );
 }
