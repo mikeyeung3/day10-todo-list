@@ -8,6 +8,7 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import { DefaultLayout } from "./layouts/DefaultLayout";
 import { TodoDetailPage } from "./pages/TodoDetailPage";
 import { DoneListPage } from "./pages/DoneListPage";
+import { AboutUs } from "./pages/AboutUs";
 
 export const initialState = [
   { id: 1, text: "the first todo", done: false },
@@ -32,6 +33,10 @@ const routes = createBrowserRouter([
         path: "todos/done",
         element: <DoneListPage />,
       },
+      {
+        path: "about-us",
+        element: <AboutUs />,
+      }
     ],
   },
 ]);

@@ -15,6 +15,9 @@ export function DefaultLayout() {
             <li>
               <NavLink to="/todos/done">Done Todos</NavLink>
             </li>
+            <li>
+              <NavLink to="/about-us">About Us</NavLink>
+            </li>
           </ul>
         </nav>
       </header>
