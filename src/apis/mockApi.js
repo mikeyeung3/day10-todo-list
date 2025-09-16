@@ -2,7 +2,7 @@ import { message } from "antd";
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "https://68c7ac8f5d8d9f51473287af.mockapi.io/",
+    baseURL: "http://localhost:8080/",
     headers: { "Content-Type": "application/json" },
     timeout: 10000,
 });
